@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Electricity Bill Prediction</title>
+  <style>
+    body { font-family: Arial; background:#fff7ed; display:flex; justify-content:center; padding-top:40px; }
+    .card { background:#fff; padding:30px; border-radius:10px; width:400px; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+    h2 { text-align:center; color:#b45309; }
+    input, button { width:100%; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
+    button { background:#b45309; color:#fff; border:none; cursor:pointer; font-size:16px; }
+    button:hover { background:#92400e; }
+    .result { margin-top:15px; padding:12px; background:#fef3c7; text-align:center; font-weight:bold; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⚡ Electricity Bill Prediction</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="number" name="units_consumed" placeholder="Units Consumed (kWh)" required>
+      <input type="number" name="hours_used" placeholder="Avg Hours Used / Day" required>
+      <input type="number" name="family_size" placeholder="Family Size" required>
+      <button type="submit">Predict Bill</button>
+    </form>
+    {% if result %}<div class="result">{{ result }}</div>{% endif %}
+  </div>
+</body>
+</html>
