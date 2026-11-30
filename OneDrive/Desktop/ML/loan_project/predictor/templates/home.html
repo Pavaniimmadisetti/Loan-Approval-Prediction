@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loan Approval Prediction</title>
+  <style>
+    body { font-family: Arial; background:#f0f4f8; display:flex; justify-content:center; padding-top:40px; }
+    .card { background:#fff; padding:30px; border-radius:10px; width:400px; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+    h2 { text-align:center; color:#1e3a8a; }
+    input, button { width:100%; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
+    button { background:#1e3a8a; color:#fff; border:none; cursor:pointer; font-size:16px; }
+    button:hover { background:#1e40af; }
+    .result { margin-top:15px; padding:12px; background:#e0f2fe; text-align:center; font-weight:bold; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🏦 Loan Approval Prediction</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="number" name="income" placeholder="Annual Income ($)" required>
+      <input type="number" name="credit_score" placeholder="Credit Score (300-850)" required>
+      <input type="number" name="loan_amount" placeholder="Loan Amount ($)" required>
+      <input type="number" name="years_employed" placeholder="Years Employed" required>
+      <button type="submit">Predict</button>
+    </form>
+    {% if result %}<div class="result">{{ result }}</div>{% endif %}
+  </div>
+</body>
+</html>
